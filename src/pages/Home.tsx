@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
@@ -6,12 +5,13 @@ import FadeIn from "../components/FadeIn";
 import { NEWS } from "../assets/newsData";
 import { asset } from "../lib/asset";
 import "./Home.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function Home() {
-    useEffect(() => {
-        document.title =
-            "Hiroo Robotics | 世界的なロボコンに挑戦する高校生チーム";
-    }, []);
+    usePageMeta(
+        "Hiroo Robotics | 世界的なロボコンに挑戦する高校生チーム",
+        "Hiroo Robotics (#32682) は、広尾学園の生徒で構成された FIRST Tech Challenge (FTC) 出場チームです。ロボットの設計・製作から広報・資金調達まで、生徒主体で世界大会を目指しています。"
+    );
     return (
         <>
             <Header />

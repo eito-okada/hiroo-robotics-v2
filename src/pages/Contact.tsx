@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import FadeIn from "../components/FadeIn";
@@ -7,6 +6,7 @@ import { asset } from "../lib/asset";
 import { SNS_LINKS } from "../lib/sns";
 import "./About.css";
 import "./Contact.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 // Set this to the team's public inquiry address to show an email card
 // (with "copy address" and "send mail" actions). Leave empty to offer SNS DMs only.
@@ -38,9 +38,10 @@ const INQUIRY_TYPES = [
 ];
 
 export default function Contact() {
-    useEffect(() => {
-        document.title = "お問い合わせ | Hiroo Robotics";
-    }, []);
+    usePageMeta(
+        "お問い合わせ | Hiroo Robotics",
+        "Hiroo Robotics へのお問い合わせ。スポンサー・ご支援、取材、イベント出展、チームへの参加のご相談を受け付けています。"
+    );
 
     return (
         <>

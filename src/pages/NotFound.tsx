@@ -1,13 +1,15 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import "./NotFound.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function NotFound() {
-    useEffect(() => {
-        document.title = "ページが見つかりません | Hiroo Robotics";
-    }, []);
+    usePageMeta(
+        "ページが見つかりません | Hiroo Robotics",
+        "お探しのページは見つかりませんでした。",
+        { noindex: true }
+    );
 
     return (
         <>

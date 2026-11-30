@@ -4,6 +4,7 @@ import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import FadeIn from "../components/FadeIn";
 import "./Ftc.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 // The team logo (public/logo.png) redrawn as SVG so the wheels can spin.
 const OUTLINE = "#394b59";
@@ -301,9 +302,10 @@ export default function Ftc() {
         }, 560);
     };
 
-    useEffect(() => {
-        document.title = "FTCとは | Hiroo Robotics";
-    }, []);
+    usePageMeta(
+        "FTCとは | Hiroo Robotics",
+        "FIRST Tech Challenge (FTC) は、世界中の中高生が参加する国際ロボット競技会です。シーズンのスケジュール、審査の4本柱、FTC で育まれる力を解説します。"
+    );
 
     const step = TIMELINE_STEPS[activeStep];
 

@@ -7,6 +7,7 @@ import News from "./pages/News";
 import NewsArticle from "./pages/NewsArticle";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import { SITE_URL } from "./lib/site";
 
 // Client-side navigation keeps the previous scroll position by default.
 // Jump to the top on page change, or to the element named by the #hash.
@@ -22,6 +23,17 @@ function ScrollManager() {
         }
         window.scrollTo(0, 0);
     }, [pathname, hash]);
+
+    // Point search engines at the hiroo-robotics.com copy of this page
+    useEffect(() => {
+        let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+        if (!link) {
+            link = document.createElement("link");
+            link.rel = "canonical";
+            document.head.appendChild(link);
+        }
+        link.href = SITE_URL + (pathname === "/" ? "/" : pathname.replace(/\/$/, ""));
+    }, [pathname]);
     return null;
 }
 

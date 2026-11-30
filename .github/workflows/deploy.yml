@@ -29,7 +29,7 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v5
+              uses: actions/checkout@v7
             - name: Set up Bun
               uses: oven-sh/setup-bun@v2
             - name: Install dependencies
@@ -38,12 +38,12 @@ jobs:
               # GitHub Pages mirror: served under /hiroo-robotics-v2/
               run: bun run build:ghpages
             - name: Setup Pages
-              uses: actions/configure-pages@v5
+              uses: actions/configure-pages@v6
             - name: Upload artifact
-              uses: actions/upload-pages-artifact@v4
+              uses: actions/upload-pages-artifact@v5
               with:
                   # Upload dist folder
                   path: "./dist"
             - name: Deploy to GitHub Pages
               id: deployment
-              uses: actions/deploy-pages@v4
+              uses: actions/deploy-pages@v5

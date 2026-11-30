@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import FadeIn from "../components/FadeIn";
@@ -6,11 +5,13 @@ import NewsCard from "../components/NewsCard/NewsCard";
 import { NEWS } from "../assets/newsData";
 import "./About.css";
 import "./News.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 export default function News() {
-    useEffect(() => {
-        document.title = "お知らせ | Hiroo Robotics";
-    }, []);
+    usePageMeta(
+        "お知らせ | Hiroo Robotics",
+        "Hiroo Robotics の最新のお知らせ。大会結果やイベント出展、活動報告を掲載しています。"
+    );
 
     return (
         <>

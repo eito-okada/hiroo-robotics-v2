@@ -1,10 +1,10 @@
-import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
 import { NewsThumb } from "../components/NewsCard/NewsCard";
 import { NEWS } from "../assets/newsData";
 import NotFound from "./NotFound";
+import { usePageMeta } from "../lib/usePageMeta";
 import "./About.css";
 import "./News.css";
 
@@ -13,11 +13,13 @@ export default function NewsArticle() {
     const index = NEWS.findIndex((n) => n.id === id);
     const item = NEWS[index];
 
-    useEffect(() => {
-        if (item) document.title = `${item.title} | Hiroo Robotics`;
-    }, [item]);
-
     if (!item) return <NotFound />;
+    return <Article index={index} />;
+}
+
+function Article({ index }: { index: number }) {
+    const item = NEWS[index];
+    usePageMeta(`${item.title} | Hiroo Robotics`, item.summary);
 
     const newer = NEWS[index - 1];
     const older = NEWS[index + 1];

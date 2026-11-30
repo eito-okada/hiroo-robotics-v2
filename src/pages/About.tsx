@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
@@ -8,6 +7,7 @@ import TEAM_DATA from "../assets/teamData.json";
 import { ACTIVITY_NEWS } from "../assets/newsData";
 import { asset } from "../lib/asset";
 import "./About.css";
+import { usePageMeta } from "../lib/usePageMeta";
 
 const ACTIVITY_PHOTOS = [
     { src: "activityAssembly.jpg", caption: "ロボットの組み立て", position: "center" },
@@ -59,9 +59,10 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => (
 );
 
 export default function About() {
-    useEffect(() => {
-        document.title = "チームについて | Hiroo Robotics";
-    }, []);
+    usePageMeta(
+        "チームについて | Hiroo Robotics",
+        "Hiroo Robotics のチーム紹介。活動内容、大会での実績やイベント出展などの活動実績、ソフト・ハード・財務PRの各部門のメンバーを紹介します。"
+    );
 
     const members = TEAM_DATA as TeamMember[];
 
