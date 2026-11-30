@@ -1,10 +1,12 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
-// The site is served from https://eito-okada.github.io/hiroo-robotics-v2/
-// so every asset URL and route needs this prefix. Keep it in sync with the
-// router basename (main.tsx reads it from import.meta.env.BASE_URL).
-export default defineConfig({
+// The real site is https://hiroo-robotics.com (Cloudflare builds this repo and
+// serves it from the domain root), so the default base is "/".
+// The GitHub Pages mirror lives under /hiroo-robotics-v2/ and is built with
+// `npm run build:ghpages` (see .github/workflows/deploy.yml).
+// main.tsx passes the same base to the router via import.meta.env.BASE_URL.
+export default defineConfig(({ mode }) => ({
     plugins: [react()],
-    base: "/hiroo-robotics-v2/",
-});
+    base: mode === "ghpages" ? "/hiroo-robotics-v2/" : "/",
+}));

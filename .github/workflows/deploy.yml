@@ -35,7 +35,8 @@ jobs:
             - name: Install dependencies
               run: bun install
             - name: Build
-              run: bun run build
+              # GitHub Pages mirror: served under /hiroo-robotics-v2/
+              run: bun run build:ghpages
             - name: Setup Pages
               uses: actions/configure-pages@v5
             - name: Upload artifact
