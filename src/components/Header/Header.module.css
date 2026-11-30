@@ -79,8 +79,14 @@
     transition: width 0.3s ease;
 }
 
-.navItem:hover::after {
+.navItem:hover::after,
+.navItemActive::after {
     width: 100%;
+}
+
+.navItemActive {
+    font-weight: 600;
+    color: #0C1A52;
 }
 
 /* ── Hamburger ───────────────────────────────────────── */
@@ -144,6 +150,12 @@
 
 .mobileNavItem:hover {
     background-color: #F7F8FC;
+}
+
+.mobileNavItemActive {
+    font-weight: 700;
+    border-left: 3px solid #A8904A;
+    padding-left: 25px;
 }
 
 /* ── Responsive ──────────────────────────────────────── */

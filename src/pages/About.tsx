@@ -1,29 +1,31 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import FadeIn from "../components/FadeIn";
+import NewsCard from "../components/NewsCard/NewsCard";
 import TEAM_DATA from "../assets/teamData.json";
+import { ACTIVITY_NEWS } from "../assets/newsData";
+import { asset } from "../lib/asset";
 import "./About.css";
 
-interface FadeInTextProps {
-    children: React.ReactNode;
-    delayMs: number;
-}
+const ACTIVITY_PHOTOS = [
+    { src: "activityAssembly.jpg", caption: "ロボットの組み立て", position: "center" },
+    { src: "activityWiring.jpg", caption: "配線・電装", position: "center" },
+    { src: "activityAutoTest.jpg", caption: "自律走行のテスト", position: "center 62%" },
+];
 
-const FadeInText: React.FC<FadeInTextProps> = ({ children, delayMs }) => {
-    const [isVisible, setIsVisible] = useState(false);
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setIsVisible(true);
-        }, 100);
-        return () => clearTimeout(timer);
-    }, []);
-    const style: React.CSSProperties = {
-        transition: `opacity 1000ms cubic-bezier(0.25, 1, 0.5, 1), transform 1000ms cubic-bezier(0.25, 1, 0.5, 1)`,
-        transitionDelay: `${delayMs}ms`,
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(20px)",
-    };
-    return <div style={style}>{children}</div>;
+const TEAM_PROFILE = [
+    ["チーム番号", "#32682"],
+    ["設立", "2025年5月"],
+    ["所在地", "広尾学園中学校・高等学校"],
+    ["活動内容", "FIRST Tech Challenge への参加"],
+];
+
+const DEPT_DUTIES = {
+    soft: "プログラミング（Java）／自律走行・遠隔操作プログラムの開発／ウェブサイト作成",
+    hard: "ロボットの設計・製作（CAD）／組み立て／部品等の確保",
+    pr: "イベント開催／SNS運用（Instagram・X・note）／ウェブサイト作成／資金調達・管理",
 };
 
 interface TeamMember {
@@ -38,13 +40,12 @@ interface TeamMember {
 const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => (
     <div className="team-card">
         <img
-            src={member.imageUrl}
+            src={asset(member.imageUrl)}
             alt={`Profile of ${member.name}`}
             className="profile-image"
             onError={(e) => {
                 e.currentTarget.onerror = null;
-                e.currentTarget.src =
-                    "https://placehold.co/96x96/E5E7EB/9CA3AF?text=NA";
+                e.currentTarget.src = asset("placeholder.jpg");
             }}
         />
         <div className="card-info">
@@ -58,6 +59,10 @@ const TeamCard: React.FC<{ member: TeamMember }> = ({ member }) => (
 );
 
 export default function About() {
+    useEffect(() => {
+        document.title = "チームについて | Hiroo Robotics";
+    }, []);
+
     const members = TEAM_DATA as TeamMember[];
 
     const leader = members
@@ -80,12 +85,12 @@ export default function About() {
         <>
             <Header />
             <div className="teamBanner topBanner">
-                <FadeInText delayMs={0}>
+                <FadeIn delayMs={0}>
                     <h1 className="bannerTitle">ABOUT US</h1>
-                </FadeInText>
-                <FadeInText delayMs={300}>
+                </FadeIn>
+                <FadeIn delayMs={300}>
                     <h2 className="bannerSub">チームについて</h2>
-                </FadeInText>
+                </FadeIn>
             </div>
 
             <div className="fullWidthContainer">
@@ -99,29 +104,41 @@ export default function About() {
                             <strong>発足2年目</strong>のFTCチームです。
                             <strong>開発メンバー</strong>
                             は機械工学や宇宙工学など主にSTEM分野に、
-                            <strong>マーケテイングメンバー</strong>
+                            <strong>マーケティングメンバー</strong>
                             は経営やビジネスなどへの興味と情熱が強いメンバーが集まっており、生徒が主体となって活動しています。メンバー全員が
                             <strong>英語が堪能</strong>
-                            であり、多くのメンバーが国際的なバッククラワンドを持っています。
+                            であり、多くのメンバーが国際的なバックグラウンドを持っています。
                         </p>
                         <p>
                             我々は毎シーズン更新されるルールに基づき、ロボットの
                             <strong>アイデア立案</strong>から
                             <strong>CAD設計</strong>、<strong>試作</strong>、
                             <strong>組み立て</strong>、<strong>配線</strong>
-                            までを一貫して行います。世界レベルの競技に参加することで困難に直面した際の対応力や創造性、そして人間的成長を促します。多様なバックグラウンドを持つメンパー、興味を突き詰めるためにできたチームです！
+                            までを一貫して行います。世界レベルの競技に参加することで困難に直面した際の対応力や創造性、そして人間的成長を促します。多様なバックグラウンドを持つメンバー、興味を突き詰めるためにできたチームです！
                         </p>
                     </div>
                     <div className="missionBox">
                         <h4 className="missionLabel">OUR MISSION</h4>
                         <ol className="missionList">
-                            <li>世界大会への進出</li>
+                            <li>
+                                FTC 世界大会への進出、そして<strong>優勝</strong>
+                            </li>
                             <li>
                                 国内の他の高校生に向けた
                                 <strong>FTCの認知度を上げる</strong>こと
                             </li>
                             <li>次世代メンバーの育成</li>
                         </ol>
+
+                        <h4 className="missionLabel profileLabel">TEAM PROFILE</h4>
+                        <dl className="profileList">
+                            {TEAM_PROFILE.map(([k, v]) => (
+                                <div key={k}>
+                                    <dt>{k}</dt>
+                                    <dd>{v}</dd>
+                                </div>
+                            ))}
+                        </dl>
                     </div>
                 </div>
             </div>
@@ -129,21 +146,40 @@ export default function About() {
             <div className="fullWidthContainer altBack">
                 <h3 className="heading">What We Do</h3>
                 <h3 className="subHeading">活動内容</h3>
+                <div className="activityPhotos">
+                    {ACTIVITY_PHOTOS.map((photo) => (
+                        <figure key={photo.src} className="activityPhoto">
+                            <img
+                                src={asset(photo.src)}
+                                alt={photo.caption}
+                                loading="lazy"
+                                style={{ objectPosition: photo.position }}
+                            />
+                            <figcaption>{photo.caption}</figcaption>
+                        </figure>
+                    ))}
+                </div>
                 <div className="activityGrid">
                     <div className="activityItem">
                         <span className="activityNum">01</span>
                         <h4 className="activityTitle">ロボット設計・制作</h4>
-                        <p>（後ほど記載）</p>
+                        <p>
+                            Autodesk Fusion を使った CAD 設計から、部品の加工・組み立て・配線までをメンバー自身の手で行います。試作とテストを繰り返し、シーズンのルールに最適化したロボットを仕上げます。
+                        </p>
                     </div>
                     <div className="activityItem">
                         <span className="activityNum">02</span>
                         <h4 className="activityTitle">プログラミング</h4>
-                        <p>（後ほど記載）</p>
+                        <p>
+                            Java を用いて、センサーで自己位置を把握しながら動く自律走行（Auto）と、ドライバーが操縦する TeleOp の両方の制御プログラムを開発しています。
+                        </p>
                     </div>
                     <div className="activityItem">
                         <span className="activityNum">03</span>
                         <h4 className="activityTitle">アウトリーチ・広報</h4>
-                        <p>（後ほど記載）</p>
+                        <p>
+                            X・Instagram・note を通じて活動の様子を発信し、FTC の認知度向上に取り組んでいます。スポンサー企業の皆様との連携や資金調達も担当します。
+                        </p>
                     </div>
                     <div className="activityItem">
                         <span className="activityNum">04</span>
@@ -155,12 +191,30 @@ export default function About() {
                     <div className="activityItem">
                         <span className="activityNum">05</span>
                         <h4 className="activityTitle">イベント運営</h4>
-                        <p>（後ほど記載）</p>
+                        <p>
+                            国内の FTC チームを招いた練習試合の企画・運営や、オープンキャンパス・iUtopia などのイベントでの講演・ロボット操縦体験会を通じて、ロボコンと STEM 教育の楽しさを広めています。
+                        </p>
                     </div>
                 </div>
             </div>
 
-            <div className="fullWidthContainer membersSection">
+            <div className="fullWidthContainer">
+                <h3 className="heading">Activities &amp; Results</h3>
+                <h3 className="subHeading">活動実績</h3>
+                <p className="membersIntro activitiesIntro">
+                    大会での実績や、イベント出展・練習試合の主催など、これまでの活動をご紹介します。
+                </p>
+                <div className="activityCards">
+                    {ACTIVITY_NEWS.map((item) => (
+                        <NewsCard key={item.id} item={item} layout="card" />
+                    ))}
+                </div>
+                <div className="activityCardsMore">
+                    <Link to="/news">すべてのお知らせを見る →</Link>
+                </div>
+            </div>
+
+            <div className="fullWidthContainer altBack">
                 <h3 className="heading">Team Members</h3>
                 <h3 className="subHeading">チームメンバー</h3>
                 <p className="membersIntro">
@@ -168,7 +222,7 @@ export default function About() {
                     の2つの分掌に分かれています。
                 </p>
 
-                <p className="deptGroupLabel">チームリーダー</p>
+                <p className="deptGroupLabel">リーダー</p>
                 <div className="deptGrid">
                     {leader.map((member) => (
                         <TeamCard key={member.id} member={member} />
@@ -177,18 +231,21 @@ export default function About() {
 
                 <p className="deptGroupLabel">開発部門</p>
                 <p className="deptLabel">ソフト</p>
+                <p className="deptDuties">{DEPT_DUTIES.soft}</p>
                 <div className="deptGrid">
                     {swMembers.map((member) => (
                         <TeamCard key={member.id} member={member} />
                     ))}
                 </div>
                 <p className="deptLabel">ハード</p>
+                <p className="deptDuties">{DEPT_DUTIES.hard}</p>
                 <div className="deptGrid">
                     {hwMembers.map((member) => (
                         <TeamCard key={member.id} member={member} />
                     ))}
                 </div>
                 <p className="deptGroupLabel">財務PR</p>
+                <p className="deptDuties">{DEPT_DUTIES.pr}</p>
                 <div className="deptGrid">
                     {prMembers.map((member) => (
                         <TeamCard key={member.id} member={member} />

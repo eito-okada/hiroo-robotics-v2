@@ -1,46 +1,31 @@
+import { Link } from "react-router-dom";
+import { asset } from "../../lib/asset";
+import { NAV_LINKS } from "../../lib/nav";
+import { SNS_LINKS } from "../../lib/sns";
 import styles from "./Footer.module.css";
 
 export default function Footer() {
     return (
         <footer>
             <div className={styles.links}>
-                <div className={styles.link}>
-                    <a href="./">ホーム</a>
-                </div>
-                <div className={styles.link}>
-                    <a href="./wip">FTCとは</a>
-                </div>
-                <div className={styles.link}>
-                    <a href="./about-us">チームについて</a>
-                </div>
-                <div className={styles.link}>
-                    <a href="./wip">お知らせ</a>
-                </div>
-                <div className={styles.link}>
-                    <a href="./wip">お問い合わせ</a>
-                </div>
+                {NAV_LINKS.map((link) => (
+                    <div key={link.to} className={styles.link}>
+                        <Link to={link.to}>{link.label}</Link>
+                    </div>
+                ))}
             </div>
             <div className={styles.sns}>
-                <a href="https://x.com/Hiroo_Robotics" target="_blank">
-                    <img className={styles.snsLink} src="./x-logo.png" alt="" />
-                </a>
-                <a
-                    href="https://www.instagram.com/hiroo_robotics"
-                    target="_blank"
-                >
-                    <img
-                        className={styles.snsLink}
-                        src="./insta-logo.png"
-                        alt=""
-                    />
-                </a>
-                <a href="https://note.com/ftc_32682_hiroo" target="_blank">
-                    <img
-                        className={styles.snsLink}
-                        src="./note-logo.png"
-                        alt=""
-                    />
-                </a>
+                {SNS_LINKS.map((sns) => (
+                    <a
+                        key={sns.name}
+                        href={sns.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={sns.name}
+                    >
+                        <img className={styles.snsLink} src={asset(sns.icon)} alt={sns.name} />
+                    </a>
+                ))}
             </div>
         </footer>
     );

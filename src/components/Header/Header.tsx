@@ -1,4 +1,7 @@
 import { useState, useEffect } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { asset } from "../../lib/asset";
+import { NAV_LINKS } from "../../lib/nav";
 import styles from "./Header.module.css";
 
 interface AnimationTextProps {
@@ -53,44 +56,42 @@ const UnderlineText: React.FC<AnimationTextProps> = ({ children, delayMs }) => {
     );
 };
 
-const NAV_LINKS = [
-    { href: "./", label: "ホーム" },
-    { href: "./wip", label: "FTCとは" },
-    { href: "./about-us", label: "チームについて" },
-    { href: "./wip", label: "お知らせ" },
-    { href: "./wip", label: "お問い合せ" },
-];
-
 export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
 
     return (
         <div className={styles.header}>
-            <a href="./" className={styles.logoTitleHolder}>
+            <Link to="/" className={styles.logoTitleHolder}>
                 <div className={styles.logo}>
-                    <img src="./logo.png" alt="" />
+                    <img src={asset("logo.png")} alt="Hiroo Robotics ロゴ" />
                 </div>
                 <UnderlineText delayMs={0}>
                     <div className={styles.title}>
                         <span className={styles.blueSpan}>HIROO</span> ROBOTICS
                     </div>
                 </UnderlineText>
-            </a>
+            </Link>
 
-            <div className={styles.navList}>
+            <nav className={styles.navList}>
                 {NAV_LINKS.map((link) => (
-                    <div key={link.label} className={styles.navItem}>
-                        <a href={link.href}>
-                            <p>{link.label}</p>
-                        </a>
-                    </div>
+                    <NavLink
+                        key={link.to}
+                        to={link.to}
+                        end
+                        className={({ isActive }) =>
+                            `${styles.navItem} ${isActive ? styles.navItemActive : ""}`
+                        }
+                    >
+                        <p>{link.label}</p>
+                    </NavLink>
                 ))}
-            </div>
+            </nav>
 
             <button
                 className={styles.hamburger}
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label="メニュー"
+                aria-expanded={menuOpen}
             >
                 <span
                     className={`${styles.bar} ${menuOpen ? styles.bar1Open : ""}`}
@@ -106,14 +107,17 @@ export default function Header() {
             {menuOpen && (
                 <nav className={styles.mobileNav}>
                     {NAV_LINKS.map((link) => (
-                        <a
-                            key={link.label}
-                            href={link.href}
-                            className={styles.mobileNavItem}
+                        <NavLink
+                            key={link.to}
+                            to={link.to}
+                            end
+                            className={({ isActive }) =>
+                                `${styles.mobileNavItem} ${isActive ? styles.mobileNavItemActive : ""}`
+                            }
                             onClick={() => setMenuOpen(false)}
                         >
                             {link.label}
-                        </a>
+                        </NavLink>
                     ))}
                 </nav>
             )}

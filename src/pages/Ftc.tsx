@@ -1,50 +1,89 @@
 import { useState, useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import FadeIn from "../components/FadeIn";
 import "./Ftc.css";
 
-interface FadeInTextProps {
-    children: React.ReactNode;
-    delayMs: number;
-}
+// The team logo (public/logo.png) redrawn as SVG so the wheels can spin.
+const OUTLINE = "#394b59";
+const ARM_SEGMENTS = [
+    { x: 243, y: 385, r: 6 },
+    { x: 237, y: 415, r: 10 },
+    { x: 235, y: 445, r: -4 },
+    { x: 241, y: 474, r: -18 },
+    { x: 256, y: 500, r: -32 },
+    { x: 277, y: 518, r: -42 },
+];
 
-const FadeInText: React.FC<FadeInTextProps> = ({ children, delayMs }) => {
-    const [isVisible, setIsVisible] = useState(false);
-    useEffect(() => {
-        const timer = setTimeout(() => setIsVisible(true), 100);
-        return () => clearTimeout(timer);
-    }, []);
-    const style: React.CSSProperties = {
-        transition: `opacity 1000ms cubic-bezier(0.25, 1, 0.5, 1), transform 1000ms cubic-bezier(0.25, 1, 0.5, 1)`,
-        transitionDelay: `${delayMs}ms`,
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(20px)",
-    };
-    return <div style={style}>{children}</div>;
-};
+const MascotWheel: React.FC<{ cx: number }> = ({ cx }) => (
+    <g className="mascotWheel" style={{ transformBox: "fill-box", transformOrigin: "center" }}>
+        <circle cx={cx} cy="630" r="36" fill="#a7acdc" stroke={OUTLINE} strokeWidth="16" />
+        <path
+            d={`M${cx - 16} 614 L${cx + 16} 646 M${cx + 16} 614 L${cx - 16} 646`}
+            stroke={OUTLINE}
+            strokeWidth="9"
+            strokeLinecap="round"
+        />
+    </g>
+);
 
 const MascotSVG: React.FC = () => (
-    <svg width="56" height="72" viewBox="0 0 100 104" xmlns="http://www.w3.org/2000/svg">
-        <path d="M18 52 Q18 24 32 20L32 32 24 32 24 52Z" fill="#d4a437" stroke="#1a2a4a" strokeWidth="2.5" strokeLinejoin="round"/>
-        <path d="M82 52 Q82 24 68 20L68 32 76 32 76 52Z" fill="#d4a437" stroke="#1a2a4a" strokeWidth="2.5" strokeLinejoin="round"/>
-        <rect x="24" y="32" width="52" height="7" fill="#d4a437" stroke="#1a2a4a" strokeWidth="2"/>
-        <path d="M38 52 Q33 44 36 36" stroke="#1a2a4a" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-        <path d="M62 52 Q67 44 64 36" stroke="#1a2a4a" strokeWidth="2.5" fill="none" strokeLinecap="round"/>
-        <rect x="34" y="52" width="32" height="30" rx="4" fill="#b4a7d6" stroke="#1a2a4a" strokeWidth="2.5"/>
-        <path d="M37 55 Q42 54 44 60" stroke="rgba(255,255,255,0.4)" strokeWidth="2" fill="none" strokeLinecap="round"/>
-        <circle cx="43" cy="65" r="3" fill="#1a2a4a"/>
-        <circle cx="57" cy="65" r="3" fill="#1a2a4a"/>
-        <circle cx="44" cy="64" r="1" fill="#fff"/>
-        <circle cx="58" cy="64" r="1" fill="#fff"/>
-        <path d="M44 74 Q50 78 56 74" stroke="#1a2a4a" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
-        <g className="mascotWheel" style={{ transformOrigin: "39px 92px" }}>
-            <circle cx="39" cy="92" r="7" fill="#8b7faf" stroke="#1a2a4a" strokeWidth="2.2"/>
-            <path d="M35.5 88.5L42.5 95.5M42.5 88.5L35.5 95.5" stroke="#1a2a4a" strokeWidth="1.4"/>
+    <svg viewBox="0 0 840 690" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        {/* H arch */}
+        <path
+            d="M34 490 C28 250 120 44 290 30 Q318 28 326 52 L344 104 L214 238 L626 238 L496 104 L514 52 Q522 28 550 30 C720 44 812 250 806 490 L676 468 L676 340 L164 340 L164 468 Z"
+            fill="#e2d78d"
+            stroke={OUTLINE}
+            strokeWidth="30"
+            strokeLinejoin="round"
+        />
+        {/* rods */}
+        {[243, 597].map((x) => (
+            <g key={x} strokeLinecap="round">
+                <line x1={x} y1="284" x2={x} y2="372" stroke={OUTLINE} strokeWidth="18" />
+                <line x1={x} y1="284" x2={x} y2="372" stroke="#6b7469" strokeWidth="7" />
+            </g>
+        ))}
+        {/* spring arms (left, then mirrored right) */}
+        <g fill="#c9cfeb" stroke={OUTLINE} strokeWidth="8">
+            {ARM_SEGMENTS.flatMap(({ x, y, r }, i) =>
+                [
+                    { x, r },
+                    { x: 840 - x, r: -r },
+                ].map((seg, side) => (
+                    <rect
+                        key={`${i}-${side}`}
+                        x={seg.x - 24}
+                        y={y - 13}
+                        width="48"
+                        height="26"
+                        rx="12"
+                        transform={`rotate(${seg.r} ${seg.x} ${y})`}
+                    />
+                ))
+            )}
         </g>
-        <g className="mascotWheel" style={{ transformOrigin: "61px 92px" }}>
-            <circle cx="61" cy="92" r="7" fill="#8b7faf" stroke="#1a2a4a" strokeWidth="2.2"/>
-            <path d="M57.5 88.5L64.5 95.5M64.5 88.5L57.5 95.5" stroke="#1a2a4a" strokeWidth="1.4"/>
-        </g>
+        {/* body */}
+        <path
+            d="M302 432 L310 604 Q312 628 338 628 L502 628 Q528 628 530 604 L538 432 Z"
+            fill="#b3bcd8"
+            stroke={OUTLINE}
+            strokeWidth="20"
+            strokeLinejoin="round"
+        />
+        <path d="M309 590 L531 590 L530 604 Q528 618 502 618 L338 618 Q312 618 310 604 Z" fill="#9ba0ca" />
+        <path d="M452 440 L520 440 L512 584 L470 584 Z" fill="#c6cde5" opacity="0.85" />
+        <ellipse cx="420" cy="432" rx="118" ry="24" fill="#a3b0d6" stroke={OUTLINE} strokeWidth="20" />
+        {/* eyes */}
+        {[366, 474].map((x) => (
+            <g key={x}>
+                <circle cx={x} cy="522" r="22" fill="#2f3237" />
+                <circle cx={x - 7} cy="514" r="7.5" fill="#fff" />
+            </g>
+        ))}
+        <MascotWheel cx={362} />
+        <MascotWheel cx={478} />
     </svg>
 );
 
@@ -110,12 +149,41 @@ const TIMELINE_STEPS = [
     {
         label: "FINAL",
         title: "世界大会",
-        date: "4月（米国）",
-        dateEn: "April · Houston",
+        date: "4月末〜5月（米国）",
+        dateEn: "Apr – May · Houston",
         desc: "米国ヒューストンで開催。世界中の精鋭チームが一堂に集まる最終決戦。",
         tags: ["championship", "houston", "global"],
-        body: "米国テキサス州ヒューストンで開催されるFIRST Championshipは、FTCの最高峰の舞台です。世界各国から約600チームが集まり、数日間にわたる予選・エリミネーション・アワードセレモニーが行われます。大学のスカウトも多数来場し、参加者にとって人生を変えるような経験の場となっています。",
+        body: "米国テキサス州ヒューストンで開催されるFIRST Championshipは、FTCの最高峰の舞台です。世界各国から選ばれた約340チームが集まり、数日間にわたる予選・エリミネーション・アワードセレモニーが行われます。大学のスカウトも多数来場し、参加者にとって人生を変えるような経験の場となっています。",
     },
+];
+
+/**
+ * Which timeline step the season is in on a given date.
+ * Jun–Aug is the off-season, so the robot waits at the next kickoff.
+ */
+function getSeasonStep(date: Date): { index: number; offSeason: boolean } {
+    const m = date.getMonth() + 1;
+    const d = date.getDate();
+    if (m === 9) return { index: d <= 14 ? 0 : 1, offSeason: false };
+    if (m >= 10 && m <= 12) return { index: 1, offSeason: false };
+    if (m === 1) return { index: 2, offSeason: false };
+    if (m === 2 || m === 3) return { index: 3, offSeason: false };
+    if (m === 4 || m === 5) return { index: 4, offSeason: false };
+    return { index: 0, offSeason: true };
+}
+
+const SEASON_NOW = getSeasonStep(new Date());
+
+const FTC_STATS = [
+    { value: "95,050", unit: "人", label: "参加者数" },
+    { value: "9,152", unit: "", label: "チーム数" },
+    { value: "35", unit: "カ国", label: "参加国" },
+    { value: "175", unit: "", label: "総イベント数" },
+];
+
+const CORE_VALUES = [
+    { en: "Gracious Professionalism®", jp: "相手を尊重し、プロフェッショナルな態度で接すること" },
+    { en: "Coopertition®", jp: "競争と協力の精神" },
 ];
 
 const AWARD_ITEMS = [
@@ -151,7 +219,7 @@ const SKILL_ITEMS = [
 ];
 
 export default function Ftc() {
-    const [activeStep, setActiveStep] = useState(0);
+    const [activeStep, setActiveStep] = useState(SEASON_NOW.index);
     const [mascotState, setMascotState] = useState<"idle" | "traveling" | "landing">("idle");
 
     const timelineRef = useRef<HTMLDivElement>(null);
@@ -160,7 +228,7 @@ export default function Ftc() {
     const trackBgRef = useRef<SVGLineElement>(null);
     const trackGoldRef = useRef<SVGLineElement>(null);
     const travelTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-    const activeStepRef = useRef(0);
+    const activeStepRef = useRef(SEASON_NOW.index);
     activeStepRef.current = activeStep;
 
     const getMarkerCenters = () => {
@@ -198,8 +266,8 @@ export default function Ftc() {
         const init = () => {
             const centers = getMarkerCenters();
             if (!centers.length || centers.every((c) => c === 0)) return;
-            applyMascot(centers[0], false);
-            applyTrack(centers, 0);
+            applyMascot(centers[activeStepRef.current], false);
+            applyTrack(centers, activeStepRef.current);
         };
 
         if (document.fonts?.ready) {
@@ -217,7 +285,7 @@ export default function Ftc() {
 
         if (timelineRef.current) ro.observe(timelineRef.current);
         return () => ro.disconnect();
-    }, []); // eslint-disable-line react-hooks/exhaustive-deps
+    }, []);
 
     const handleStepClick = (i: number) => {
         if (i === activeStep) return;
@@ -233,6 +301,10 @@ export default function Ftc() {
         }, 560);
     };
 
+    useEffect(() => {
+        document.title = "FTCとは | Hiroo Robotics";
+    }, []);
+
     const step = TIMELINE_STEPS[activeStep];
 
     return (
@@ -240,12 +312,12 @@ export default function Ftc() {
             <Header />
 
             <div className="ftcBanner topBanner">
-                <FadeInText delayMs={0}>
+                <FadeIn delayMs={0}>
                     <h1 className="bannerTitle">FIRST TECH CHALLENGE</h1>
-                </FadeInText>
-                <FadeInText delayMs={300}>
+                </FadeIn>
+                <FadeIn delayMs={300}>
                     <h2 className="bannerSub">FTCとは</h2>
-                </FadeInText>
+                </FadeIn>
             </div>
 
             {/* What is FTC */}
@@ -271,6 +343,30 @@ export default function Ftc() {
                             </strong>
                             も審査対象となる点です。技術力と人間力が同時に問われる、総合的な教育型競技会です。
                         </p>
+                    </div>
+
+                    <div className="ftcStats">
+                        {FTC_STATS.map((st) => (
+                            <div key={st.label} className="ftcStat">
+                                <span className="ftcStatValue">
+                                    {st.value}
+                                    {st.unit && <small>{st.unit}</small>}
+                                </span>
+                                <span className="ftcStatLabel">{st.label}</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="coreValues">
+                        <h4 className="coreValuesLabel">FTC の理念</h4>
+                        <div className="coreValuesGrid">
+                            {CORE_VALUES.map((v) => (
+                                <div key={v.en} className="coreValue">
+                                    <p className="coreValueEn">{v.en}</p>
+                                    <p className="coreValueJp">{v.jp}</p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>
@@ -328,7 +424,14 @@ export default function Ftc() {
                                     >
                                         {STEP_ICONS[i]}
                                     </div>
-                                    <span className="tlStepLabel">{s.label}</span>
+                                    <span className="tlStepLabel">
+                                        {s.label}
+                                        {i === SEASON_NOW.index && (
+                                            <span className="tlNowTag">
+                                                {SEASON_NOW.offSeason ? "次はここから" : "現在"}
+                                            </span>
+                                        )}
+                                    </span>
                                     <span className="tlDatePill">{s.date}</span>
                                     <h3 className="tlTitle">{s.title}</h3>
                                     <p className="tlDesc">{s.desc}</p>
@@ -352,6 +455,9 @@ export default function Ftc() {
                     <div className="tlDetail" key={activeStep}>
                         <div className="tlDetailMeta">
                             <p className="tlDetailNum">{step.label} / 05</p>
+                            {activeStep === SEASON_NOW.index && !SEASON_NOW.offSeason && (
+                                <p className="tlDetailNow">現在のフェーズ</p>
+                            )}
                             <p className="tlDetailDate">
                                 {step.date} · {step.dateEn}
                             </p>
@@ -411,9 +517,9 @@ export default function Ftc() {
                     チームへのスポンサーシップを通じて、ロゴ掲載・活動報告・メディア露出など、チームとともに成長する機会をご提供できます。
                     ご興味をお持ちの方は、ぜひお気軽にお問い合わせください。
                 </p>
-                <a href="./" className="sponsorCta">
+                <Link to="/contact#sponsor" className="sponsorCta">
                     お問い合わせ
-                </a>
+                </Link>
             </div>
 
             <Footer />

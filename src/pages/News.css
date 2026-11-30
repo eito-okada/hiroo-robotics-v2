@@ -1,0 +1,199 @@
+/* Shared banner / section / heading styles come from About.css */
+
+.newsBanner {
+    background-image:
+        linear-gradient(rgba(8, 16, 55, 0.62), rgba(8, 16, 55, 0.58)),
+        url("/workshop.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+.newsList {
+    max-width: 1000px;
+    width: 100%;
+    border-top: 2px solid #0C1A52;
+}
+
+/* ── Article page ───────────────────────────────────── */
+.articleMain {
+    padding: calc(12vh + 48px) 24px 72px;
+    background-color: #FFFFFF;
+}
+
+.article {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.articleCrumbs {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #9CA3AF;
+    margin-bottom: 28px;
+}
+
+.articleCrumbs > a {
+    color: #0C1A52;
+    font-weight: 600;
+}
+
+.articleCrumbs > a:hover {
+    text-decoration: underline;
+}
+
+.articleMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.articleMeta > time {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #6B7280;
+    letter-spacing: 0.04em;
+}
+
+.articleTitle {
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #0C1A52;
+    margin-bottom: 16px;
+}
+
+.articleImage {
+    margin: 16px 0 32px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #F7F8FC;
+}
+
+.articleImage > img {
+    width: 100%;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+}
+
+.articleBody > p {
+    font-size: 1.05rem;
+    line-height: 2;
+    color: #374151;
+    margin-bottom: 18px;
+}
+
+.articlePoints {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 28px;
+    border-top: 1px solid #E5E7EB;
+}
+
+.articlePoints > li {
+    padding: 18px 0 18px 20px;
+    border-bottom: 1px solid #E5E7EB;
+    border-left: 3px solid #A8904A;
+    margin-top: -1px;
+}
+
+.articlePoints h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0C1A52;
+    margin-bottom: 6px;
+}
+
+.articlePoints p {
+    font-size: 0.98rem;
+    line-height: 1.85;
+    color: #4B5563;
+}
+
+.newsLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 10px 24px;
+    background-color: #0C1A52;
+    color: #FFFFFF;
+    border-radius: 6px;
+    transition: background-color 250ms ease;
+}
+
+.newsLink:hover {
+    background-color: #1A2D7A;
+}
+
+.articlePager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 56px;
+    padding-top: 28px;
+    border-top: 2px solid #0C1A52;
+}
+
+.articlePagerLink {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #0C1A52;
+    font-weight: 600;
+}
+
+.articlePagerLink > span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #A8904A;
+}
+
+.articlePagerLink:hover {
+    text-decoration: underline;
+}
+
+.articlePagerLink--older {
+    text-align: right;
+}
+
+.articleBack {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+}
+
+.articleBack .moreButton {
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 12px 36px;
+    background-color: #0C1A52;
+    border-radius: 6px;
+    color: #FFFFFF;
+    transition: background-color 250ms ease;
+}
+
+.articleBack .moreButton:hover {
+    background-color: #1A2D7A;
+}
+
+@media (max-width: 600px) {
+    .articleTitle {
+        font-size: 1.45rem;
+    }
+
+    .articlePager {
+        grid-template-columns: 1fr;
+    }
+
+    .articlePagerLink--older {
+        text-align: left;
+    }
+}

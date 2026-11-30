@@ -1,33 +1,36 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
-import "./wip.css";
+import "./NotFound.css";
 
-export default function Wip() {
+export default function NotFound() {
     useEffect(() => {
-        document.title = "工事中 | Hiroo Robotics";
+        document.title = "ページが見つかりません | Hiroo Robotics";
     }, []);
 
     return (
         <>
             <Header />
-            <main className="wipMain">
-                <div className="wipBg" />
-                <div className="wipOverlay" />
-                <div className="wipContent">
-                    <p className="wipLabel EN">UNDER CONSTRUCTION</p>
+            <main className="notFoundMain">
+                <div className="notFoundBg" />
+                <div className="notFoundOverlay" />
+                <div className="notFoundContent">
+                    <p className="notFoundLabel EN">404 — PAGE NOT FOUND</p>
 
-                    <h1 className="wipTitle JP">
-                        このページは<span className="EN">準備中</span>です
+                    <h1 className="notFoundTitle JP">
+                        ページが<span className="EN">見つかりません</span>
                     </h1>
 
-                    <p className="wipBody JP">
-                        現在コンテンツを準備しています。
+                    <p className="notFoundBody JP">
+                        ロボットが迷子になってしまったようです。
                         <br />
-                        近日公開予定ですので、しばらくお待ちください。
+                        お探しのページは移動または削除された可能性があります。
+                        <br />
+                        URLをご確認のうえ、ホームからお探しください。
                     </p>
 
-                    <a href="/" className="wipBack JP">
+                    <Link to="/" className="notFoundBack JP">
                         <svg
                             viewBox="0 0 24 24"
                             fill="none"
@@ -44,7 +47,7 @@ export default function Wip() {
                             />
                         </svg>
                         ホームに戻る
-                    </a>
+                    </Link>
                 </div>
             </main>
             <Footer />

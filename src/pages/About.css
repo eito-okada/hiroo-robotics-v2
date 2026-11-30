@@ -144,6 +144,36 @@ strong {
     color: #0C1A52;
 }
 
+/* ── Activity Photos ─────────────────────────────────────── */
+.activityPhotos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 0 40px;
+}
+
+.activityPhoto {
+    margin: 0;
+}
+
+.activityPhoto > img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.activityPhoto > figcaption {
+    font-size: 0.8rem;
+    color: #6B7280;
+    margin-top: 8px;
+    padding-left: 10px;
+    border-left: 2px solid #A8904A;
+}
+
 /* ── Activity Grid ───────────────────────────────────────── */
 .activityGrid {
     display: grid;
@@ -180,6 +210,77 @@ strong {
     font-size: 0.92rem;
     line-height: 1.8;
     color: #6B7280;
+}
+
+/* ── Team Profile (inside mission box) ─────────────────── */
+.profileLabel {
+    margin-top: 36px;
+}
+
+.profileList {
+    margin: 0;
+}
+
+.profileList > div {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 0.92rem;
+    line-height: 1.6;
+}
+
+.profileList dt {
+    font-weight: 700;
+    color: #0C1A52;
+}
+
+.profileList dd {
+    margin: 0;
+    color: #374151;
+}
+
+/* ── Activities & Results ────────────────────────────────── */
+.activitiesIntro {
+    margin-bottom: 28px;
+}
+
+.activityCards {
+    max-width: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.activityCardsMore {
+    max-width: 1000px;
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 20px;
+}
+
+.activityCardsMore > a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0C1A52;
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+}
+
+.activityCardsMore > a:hover {
+    border-color: #0C1A52;
+}
+
+.deptDuties {
+    max-width: 1000px;
+    width: 100%;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #6B7280;
+    margin-top: 10px;
 }
 
 /* ── Team Members ────────────────────────────────────────── */
@@ -288,7 +389,8 @@ strong {
         border-top: 1px solid #CBD5E1;
     }
 
-    .activityGrid {
+    .activityGrid,
+    .activityCards {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -327,6 +429,18 @@ strong {
 
     .activityGrid {
         grid-template-columns: 1fr;
+    }
+
+    .activityPhotos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .activityCards {
+        grid-template-columns: 1fr;
+    }
+
+    .activityPhotos > :first-child {
+        grid-column: 1 / -1;
     }
 }
 

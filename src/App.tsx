@@ -1,16 +1,43 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Ftc from "./pages/Ftc";
-import Wip from "./pages/wip";
+import News from "./pages/News";
+import NewsArticle from "./pages/NewsArticle";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+
+// Client-side navigation keeps the previous scroll position by default.
+// Jump to the top on page change, or to the element named by the #hash.
+function ScrollManager() {
+    const { pathname, hash } = useLocation();
+    useEffect(() => {
+        if (hash) {
+            const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+            if (el) {
+                el.scrollIntoView();
+                return;
+            }
+        }
+        window.scrollTo(0, 0);
+    }, [pathname, hash]);
+    return null;
+}
 
 export default function App() {
     return (
-        <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about-us" element={<About />} />
-            <Route path="/wip" element={<Wip />} />
-            <Route path="/about-ftc" element={<Ftc />} />
-        </Routes>
+        <>
+            <ScrollManager />
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/about-us" element={<About />} />
+                <Route path="/about-ftc" element={<Ftc />} />
+                <Route path="/news" element={<News />} />
+                <Route path="/news/:id" element={<NewsArticle />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="*" element={<NotFound />} />
+            </Routes>
+        </>
     );
 }

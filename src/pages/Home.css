@@ -129,6 +129,26 @@
     font-size: 0.95rem;
 }
 
+.newsMoreContainer {
+    width: 80%;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+}
+
+.newsMore {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #0C1A52;
+    padding: 4px 8px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms ease;
+}
+
+.newsMore:hover {
+    border-color: #0C1A52;
+}
+
 /* ── About Us ─────────────────────────────────────────── */
 .intro {
     background-color: #FFFFFF;
@@ -320,7 +340,8 @@
         width: 90%;
     }
 
-    .newsContainer {
+    .newsContainer,
+    .newsMoreContainer {
         width: 90%;
     }
 }

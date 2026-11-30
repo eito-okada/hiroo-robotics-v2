@@ -1,0 +1,150 @@
+/* Shared banner / section / heading / activityGrid styles come from About.css */
+
+.contactBanner {
+    background-image:
+        linear-gradient(rgba(8, 16, 55, 0.60), rgba(8, 16, 55, 0.55)),
+        url("/practiceMatch.jpg");
+    background-size: cover;
+    background-position: center 40%;
+}
+
+.contactIntro {
+    max-width: 1000px;
+    width: 100%;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #374151;
+    margin-bottom: 36px;
+}
+
+.channelGrid {
+    max-width: 1000px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.channelCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 28px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        transform 200ms ease;
+}
+
+.channelCard:hover {
+    border-color: #0C1A52;
+    box-shadow: 0 8px 24px rgba(12, 26, 82, 0.1);
+    transform: translateY(-2px);
+}
+
+.channelIcon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.channelIconMail {
+    color: #0C1A52;
+}
+
+.channelName {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0C1A52;
+}
+
+.channelHandle {
+    font-size: 0.9rem;
+    color: #6B7280;
+    word-break: break-all;
+}
+
+.channelAction {
+    margin-top: 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #A8904A;
+}
+
+.inquiryGrid {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.contactSponsor {
+    background-color: #0C1A52;
+}
+
+.contactSponsor .heading,
+.contactSponsor .subHeading {
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.contactSponsorBody {
+    max-width: 680px;
+    width: 100%;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .inquiryGrid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Email card actions ─────────────────────────────── */
+.channelCard--email:hover {
+    transform: none;
+}
+
+.channelActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.channelActions .channelAction {
+    margin-top: 0;
+}
+
+.channelActions .channelAction:hover {
+    text-decoration: underline;
+}
+
+.copyButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #FFFFFF;
+    background-color: #0C1A52;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 14px;
+    cursor: pointer;
+    transition: background-color 200ms ease;
+}
+
+.copyButton:hover {
+    background-color: #1A2D7A;
+}
+
+#sponsor {
+    scroll-margin-top: 12vh;
+}

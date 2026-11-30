@@ -1,29 +1,11 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import Header from "../components/Header/Header";
 import Footer from "../components/Footer/Footer";
+import FadeIn from "../components/FadeIn";
+import { NEWS } from "../assets/newsData";
+import { asset } from "../lib/asset";
 import "./Home.css";
-
-interface FadeInTextProps {
-    children: React.ReactNode;
-    delayMs: number;
-}
-
-const FadeInText: React.FC<FadeInTextProps> = ({ children, delayMs }) => {
-    const [isVisible, setIsVisible] = useState(false);
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setIsVisible(true);
-        }, 100);
-        return () => clearTimeout(timer);
-    }, []);
-    const style: React.CSSProperties = {
-        transition: `opacity 1000ms cubic-bezier(0.25, 1, 0.5, 1), transform 1000ms cubic-bezier(0.25, 1, 0.5, 1)`,
-        transitionDelay: `${delayMs}ms`,
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? "translateY(0)" : "translateY(20px)",
-    };
-    return <div style={style}>{children}</div>;
-};
 
 export default function Home() {
     useEffect(() => {
@@ -38,20 +20,20 @@ export default function Home() {
                     <div className="heroBg" />
                     <div className="heroOverlay" />
                     <div className="heroContent">
-                        <FadeInText delayMs={0}>
+                        <FadeIn delayMs={0}>
                             <h3 className="teamMotto JP">
                                 <span className="EN">STEM</span>
                                 教育から、未来を創る
                             </h3>
-                        </FadeInText>
-                        <FadeInText delayMs={300}>
+                        </FadeIn>
+                        <FadeIn delayMs={300}>
                             <h1 className="teamName">
                                 <span className="goldSpan">HIROO</span> ROBOTICS{" "}
                                 <span className="teamNum">#32682</span>
                             </h1>
-                        </FadeInText>
+                        </FadeIn>
                     </div>
-                    <FadeInText delayMs={700}>
+                    <FadeIn delayMs={700}>
                         <svg
                             fill="#FFFFFF"
                             width="32px"
@@ -61,42 +43,30 @@ export default function Home() {
                         >
                             <path d="M15.71,17.29a1,1,0,0,0-1.42,0L13,18.59V3a1,1,0,0,0-2,0V18.59l-1.29-1.3a1,1,0,0,0-1.42,1.42l3,3a1,1,0,0,0,1.42,0l3-3A1,1,0,0,0,15.71,17.29Z" />
                         </svg>
-                    </FadeInText>
+                    </FadeIn>
                 </div>
                 <div className="news">
                     <div className="newsTitleContainer">
                         <h2 className="newsTitle JP">お知らせ</h2>
                     </div>
-                    <div className="newsContainer">
-                        <a href="./wip">
-                            <div className="newsColumn">
-                                <div className="columnDate JP">
-                                    <p>2025.11.24</p>
+                    {NEWS.slice(0, 3).map((item) => (
+                        <div key={item.id} className="newsContainer">
+                            <Link to={`/news/${item.id}`}>
+                                <div className="newsColumn">
+                                    <div className="columnDate JP">
+                                        <p>{item.date}</p>
+                                    </div>
+                                    <div className="columnTitle JP">
+                                        <p>{item.title}</p>
+                                    </div>
                                 </div>
-                                <div className="columnTitle JP">
-                                    <p>ホームページを開設しました</p>
-                                </div>
-                            </div>
-                        </a>
-                    </div>
-                    <div className="newsContainer">
-                        <a href="./wip">
-                            <div className="newsColumn">
-                                <div className="columnDate JP">
-                                    <p>2025.11.13</p>
-                                </div>
-                                <div className="columnTitle JP">
-                                    <p>
-                                        Noteを更新しました |{" "}
-                                        <i>
-                                            未来を設計する高校生たち :
-                                            <span className="EN"> FTC</span>
-                                            への挑戦 〜大会・チーム紹介〜
-                                        </i>
-                                    </p>
-                                </div>
-                            </div>
-                        </a>
+                            </Link>
+                        </div>
+                    ))}
+                    <div className="newsMoreContainer">
+                        <Link to="/news" className="newsMore JP">
+                            お知らせ一覧 →
+                        </Link>
                     </div>
                 </div>
                 <div className="intro">
@@ -120,13 +90,13 @@ export default function Home() {
                                 教育です。
                             </p>
                             <div className="moreButtonContainer">
-                                <a href="./about-us" className="moreButton JP">
+                                <Link to="/about-us" className="moreButton JP">
                                     詳細はこちら
-                                </a>
+                                </Link>
                             </div>
                         </div>
                         <div className="imageContainer">
-                            <img src="./robotBuilding.webp" alt="" />
+                            <img src={asset("robotBuilding.webp")} alt="ロボットを組み立てるメンバー" />
                         </div>
                     </div>
                 </div>
@@ -138,7 +108,7 @@ export default function Home() {
                     <h2 className="ftcSub EN">What is FIRST Tech Challenge?</h2>
                     <div className="layoutContainer1">
                         <div className="imageContainer">
-                            <img src="./ftcPhoto.jpg" alt="" />
+                            <img src={asset("koreaChampionship.jpg")} alt="Korea Robot Championship の FTC フィールド" />
                         </div>
                         <div className="textContainer">
                             <h3 className="JP">
@@ -156,9 +126,9 @@ export default function Home() {
                                 全世界から約9000チームが参加する世界最大規模のロボットコンテストです。
                             </p>
                             <div className="moreButtonContainer">
-                                <a href="./wip" className="moreButton JP">
+                                <Link to="/about-ftc" className="moreButton JP">
                                     詳細はこちら
-                                </a>
+                                </Link>
                             </div>
                         </div>
                     </div>
